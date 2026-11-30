@@ -19,6 +19,22 @@ const viewer = document.querySelector("#viewer");
 const viewerImage = viewer.querySelector("img");
 const viewerTitle = document.querySelector("#viewer-title");
 
+const viewerScroll = viewer.querySelector(".viewer-image");
+const zoomButton = document.querySelector("#viewer-zoom");
+
+zoomButton.addEventListener("click", () => {
+  const oldWidth = viewerImage.getBoundingClientRect().width;
+  const centerX = viewerScroll.scrollLeft + viewerScroll.clientWidth / 2;
+  const centerY = viewerScroll.scrollTop + viewerScroll.clientHeight / 2;
+  const zoomed = viewer.classList.toggle("zoomed");
+  zoomButton.setAttribute("aria-pressed", String(zoomed));
+  const scale = viewerImage.getBoundingClientRect().width / oldWidth;
+  viewerScroll.scrollTo(
+    centerX * scale - viewerScroll.clientWidth / 2,
+    centerY * scale - viewerScroll.clientHeight / 2,
+  );
+});
+
 for (const link of document.querySelectorAll(".full-screen")) {
   link.addEventListener("click", (event) => {
     if (
@@ -36,7 +52,9 @@ for (const link of document.querySelectorAll(".full-screen")) {
     viewerTitle.textContent =
       link.parentElement.querySelector("figcaption").innerText;
     link.focus({ preventScroll: true });
+    viewer.classList.remove("zoomed");
+    zoomButton.setAttribute("aria-pressed", "false");
     viewer.showModal();
-    viewer.querySelector(".viewer-image").scrollTop = 0;
+    viewerScroll.scrollTo(0, 0);
   });
 }

@@ -208,7 +208,8 @@
           <span lang="ru"
             >Выберите экран и нажмите на макет, чтобы рассмотреть детали.</span
           ><span lang="en"
-            >Choose a screen, then select the mockup to enlarge it. The mockups are in Russian.</span
+            >Choose a screen, then select the mockup to enlarge it. The mockups
+            are in Russian.</span
           >
         </p>
         <div class="showcase">
@@ -383,13 +384,21 @@
     <dialog id="viewer" aria-labelledby="viewer-title">
       <header class="viewer-bar">
         <h2 id="viewer-title"></h2>
+        <button
+          id="viewer-zoom"
+          type="button"
+          aria-pressed="false"
+          aria-controls="viewer-image"
+        >
+          <span lang="ru">Увеличить 1,5×</span><span lang="en">Zoom 1.5×</span>
+        </button>
         <form method="dialog">
           <button autofocus>
             <span lang="ru">Закрыть</span><span lang="en">Close</span> ×
           </button>
         </form>
       </header>
-      <div class="viewer-image" tabindex="0">
+      <div class="viewer-image" id="viewer-image" tabindex="0">
         <img alt="" width="695" height="1489" />
       </div>
     </dialog>
