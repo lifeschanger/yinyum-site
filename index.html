@@ -77,8 +77,8 @@
     >
     <header class="mast">
       <a class="brand" href="#content"
-        ><img src="assets/icon.svg" width="40" height="40" alt="" />YinYum</a
-      >
+        ><img src="assets/logo.svg" width="128" height="64" alt="YinYum"
+      /></a>
       <nav class="links">
         <a href="#modes-title"
           ><span lang="ru">Режимы</span><span lang="en">Modes</span></a
@@ -101,24 +101,22 @@
             ><span lang="en">Mobile app</span>
           </p>
           <h1>
-            <span lang="ru">Еда <em>по себе</em></span
-            ><span lang="en">Food for <em>how you are</em></span>
+            <span lang="ru">Еда по себе</span
+            ><span lang="en">Food for how you are</span>
           </h1>
           <p class="lead">
             <span lang="ru"
-              >Персональный гид по еде на основе китайской традиции и Аюрведы.
-              Учитывает погоду, пищеварение, сон и то, как вы себя
-              чувствуете.</span
+              >Что приготовить дома и что заказать в кафе? YinYum помогает
+              выбрать еду с учётом погоды и вашего самочувствия.</span
             ><span lang="en"
-              >A personal food guide rooted in the Chinese tradition and
-              Ayurveda. It considers the weather, your digestion, sleep, and how
-              you feel.</span
+              >What to cook at home or order at a café? YinYum helps you choose
+              food for the weather and how you feel.</span
             >
           </p>
           <a class="cta" href="#shots-title"
             ><span lang="ru">Посмотреть экраны</span
             ><span lang="en">Explore the screens</span>
-            <b aria-hidden="true">↗</b></a
+            <b aria-hidden="true">↓</b></a
           >
           <p class="beta">
             <span lang="ru"
@@ -126,16 +124,23 @@
             ><span lang="en">Closed beta. Not in app stores yet.</span>
           </p>
         </div>
-        <div class="hero-art">
-          <img
-            src="assets/vegetables.jpg"
-            width="1400"
-            height="933"
-            alt=""
-            fetchpriority="high"
-          />
-          <div class="seal" aria-hidden="true">
-            <img src="assets/icon.svg" alt="" />
+        <div class="hero-art" aria-hidden="true">
+          <div class="place-setting">
+            <img
+              class="plate-photo"
+              src="assets/vegetables.jpg"
+              width="1400"
+              height="933"
+              alt=""
+              fetchpriority="high"
+            />
+            <svg class="spoon" viewBox="-56 -72 112 338" aria-hidden="true">
+              <g fill="#2E5C4F" stroke="#ECEFE7" stroke-width="6">
+                <path d="M-12 43 L-18 240 A18 18 0 0 0 18 240 L12 43 Z" />
+                <ellipse rx="44" ry="62" />
+              </g>
+              <ellipse cy="-4" rx="24" ry="38" fill="#ECEFE7" />
+            </svg>
           </div>
         </div>
       </section>
@@ -147,7 +152,14 @@
         </h2>
         <div class="modes">
           <article>
-            <div class="mode-icon" aria-hidden="true">☼</div>
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                />
+              </svg>
+            </div>
             <h3>
               <span lang="ru">Что поесть сегодня</span
               ><span lang="en">What to eat today</span>
@@ -163,7 +175,14 @@
             </p>
           </article>
           <article>
-            <div class="mode-icon" aria-hidden="true">☷</div>
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 5h4l1-2h6l1 2h4a1 1 0 0 1 1 1v13H3V6a1 1 0 0 1 1-1Z"
+                />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
             <h3>
               <span lang="ru">Выбор из меню</span
               ><span lang="en">Choosing from a menu</span>
@@ -187,9 +206,9 @@
         </h2>
         <p class="note">
           <span lang="ru"
-            >Четыре экрана приложения. Макеты на русском языке.</span
+            >Выберите экран и нажмите на макет, чтобы рассмотреть детали.</span
           ><span lang="en"
-            >Explore four app screens. The mockups are in Russian.</span
+            >Choose a screen, then select the mockup to enlarge it. The mockups are in Russian.</span
           >
         </p>
         <div class="showcase">
@@ -361,6 +380,19 @@
         </a>
       </section>
     </main>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <header class="viewer-bar">
+        <h2 id="viewer-title"></h2>
+        <form method="dialog">
+          <button autofocus>
+            <span lang="ru">Закрыть</span><span lang="en">Close</span> ×
+          </button>
+        </form>
+      </header>
+      <div class="viewer-image" tabindex="0">
+        <img alt="" width="695" height="1489" />
+      </div>
+    </dialog>
     <script>
       (function () {
         var KEY = "yinyum-lang";
