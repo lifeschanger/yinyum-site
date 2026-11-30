@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -12,9 +12,9 @@
     <meta
       id="desc"
       name="description"
-      content="YinYum — мобильное приложение, персональный гид по еде. Китайская традиция и Аюрведа, без диагнозов и лечения."
+      content="YinYum is a mobile app, a personal guide to food. The Chinese tradition and Ayurveda, without diagnoses or treatment."
     />
-    <title>YinYum — еда по себе</title>
+    <title>YinYum — food for how you are</title>
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link
@@ -36,31 +36,13 @@
       (function () {
         var KEY = "yinyum-lang";
 
-        function primary(tag) {
-          return String(tag || "")
-            .toLowerCase()
-            .split("-")[0];
-        }
-
-        function fromBrowser() {
-          var list =
-            navigator.languages && navigator.languages.length
-              ? navigator.languages
-              : [navigator.language || "en"];
-          var i;
-          for (i = 0; i < list.length; i++) {
-            if (primary(list[i]) === "ru") return "ru";
-          }
-          return "en";
-        }
-
-        var lang = "en";
+        const preferred = navigator.languages?.[0] || navigator.language || "";
+        let lang = /^ru(?:-|$)/i.test(preferred) ? "ru" : "en";
         try {
-          var saved = localStorage.getItem(KEY);
+          const saved = localStorage.getItem(KEY);
           if (saved === "ru" || saved === "en") lang = saved;
-          else lang = fromBrowser();
-        } catch (e) {
-          lang = fromBrowser();
+        } catch {
+          // Storage may be disabled. Keep the browser preference.
         }
         document.documentElement.lang = lang;
         document.title =
@@ -88,9 +70,9 @@
           ><span lang="ru">Контакты</span><span lang="en">Contact</span></a
         >
       </nav>
-      <nav class="lang" aria-label="Язык">
-        <button data-lang-btn="ru" type="button">RU</button
-        ><button data-lang-btn="en" type="button">EN</button>
+      <nav class="lang" aria-label="Language">
+        <button data-lang-btn="ru" type="button" aria-pressed="false">RU</button
+        ><button data-lang-btn="en" type="button" aria-pressed="true">EN</button>
       </nav>
     </header>
     <main id="content">
